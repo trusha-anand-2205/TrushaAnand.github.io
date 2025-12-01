@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trusha Anand - Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #000000;
+            color: #fff;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            overflow-x: hidden;
+        }
+
+        .hero {
+            height: 80vh;
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.3), #000000),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23000000" width="1200" height="600"/><circle fill="%23ff0099" opacity="0.3" cx="200" cy="150" r="100"/><circle fill="%23c600ff" opacity="0.3" cx="900" cy="400" r="150"/></svg>');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 4%;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+        }
+
+        .hero h2 {
+            font-size: 1.8rem;
+            color: #ff0099;
+            margin-bottom: 1rem;
+            font-weight: 400;
+            text-shadow: 0 0 20px rgba(255, 0, 153, 0.8);
+        }
+
+        .hero .tagline {
+            font-size: 1.3rem;
+            color: #c600ff;
+            margin-bottom: 1.5rem;
+            font-style: italic;
+            text-shadow: 0 0 20px rgba(198, 0, 255, 0.8);
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            max-width: 800px;
+            line-height: 1.6;
+            color: #ddd;
+        }
+
+        .row {
+            padding: 2rem 4%;
+            margin-bottom: 2rem;
+        }
+
+        .row-title {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .carousel {
+            display: flex;
+            gap: 1rem;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            padding-bottom: 1rem;
+            scrollbar-width: thin;
+            scrollbar-color: #ff4ecd #2b0038;
+        }
+
+        .carousel::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .carousel::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 10px;
+        }
+
+        .carousel::-webkit-scrollbar-thumb {
+            background: #ff0099;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(255, 0, 153, 0.8);
+        }
+
+        .card {
+            min-width: 280px;
+            height: 400px;
+            background: linear-gradient(145deg, #1a1a1a, #000000);
+            border-radius: 8px;
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            border: 2px solid #1a1a1a;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .card:hover {
+            transform: scale(1.05);
+            border-color: #ff0099;
+            box-shadow: 0 8px 30px rgba(255, 0, 153, 0.6), 
+                        0 0 50px rgba(198, 0, 255, 0.5),
+                        inset 0 0 20px rgba(255, 0, 153, 0.2);
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #ff0099;
+            text-shadow: 0 0 15px rgba(255, 0, 153, 0.8);
+        }
+
+        .card p, .card li {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #ddd;
+        }
+
+        .card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .card ul li {
+            margin-bottom: 0.5rem;
+            padding-left: 1rem;
+            position: relative;
+        }
+
+        .card ul li:before {
+            content: "▸";
+            position: absolute;
+            left: 0;
+            color: #c600ff;
+            text-shadow: 0 0 10px rgba(198, 0, 255, 0.8);
+        }
+
+        .series-card {
+            min-width: 320px;
+            height: 450px;
+            background: linear-gradient(145deg, #1a1a1a, #000000);
+            border-radius: 8px;
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            border: 2px solid #1a1a1a;
+            overflow: hidden;
+        }
+
+        .series-card:hover {
+            transform: scale(1.05);
+            border-color: #c600ff;
+            box-shadow: 0 8px 30px rgba(198, 0, 255, 0.6), 
+                        0 0 50px rgba(255, 0, 153, 0.5),
+                        inset 0 0 20px rgba(198, 0, 255, 0.2);
+        }
+
+        .series-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+
+        .series-header h3 {
+            font-size: 1.6rem;
+            color: #ff0099;
+            text-shadow: 0 0 15px rgba(255, 0, 153, 0.8);
+        }
+
+        .series-badge {
+            background: linear-gradient(90deg, #ff0099, #c600ff);
+            color: #000;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            box-shadow: 0 0 15px rgba(255, 0, 153, 0.6);
+        }
+
+        .series-description {
+            font-size: 0.95rem;
+            color: #ddd;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .episodes {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+        }
+
+        .series-card.expanded .episodes {
+            max-height: 500px;
+        }
+
+        .episode {
+            background: rgba(255, 0, 153, 0.15);
+            padding: 0.8rem;
+            margin-bottom: 0.6rem;
+            border-radius: 5px;
+            border-left: 3px solid #c600ff;
+            font-size: 0.9rem;
+            color: #ddd;
+            transition: all 0.2s ease;
+            box-shadow: 0 0 10px rgba(198, 0, 255, 0.3);
+        }
+
+        .episode:hover {
+            background: rgba(255, 0, 153, 0.3);
+            transform: translateX(5px);
+            box-shadow: 0 0 20px rgba(255, 0, 153, 0.5);
+        }
+
+        .expand-btn {
+            position: absolute;
+            bottom: 1rem;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(90deg, #ff0099, #c600ff);
+            border: none;
+            padding: 0.7rem 1.5rem;
+            border-radius: 25px;
+            color: #fff;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            box-shadow: 0 0 20px rgba(255, 0, 153, 0.6);
+        }
+
+        .expand-btn:hover {
+            transform: translateX(-50%) scale(1.1);
+            box-shadow: 0 5px 30px rgba(255, 0, 153, 0.8),
+                        0 0 40px rgba(198, 0, 255, 0.6);
+        }
+
+        .series-card.expanded .expand-btn {
+            bottom: auto;
+            top: 1rem;
+            right: 1rem;
+            left: auto;
+            transform: none;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .hero h2 {
+                font-size: 1.3rem;
+            }
+            .hero .tagline {
+                font-size: 1rem;
+            }
+            .hero p {
+                font-size: 0.95rem;
+            }
+            .card {
+                min-width: 240px;
+                height: 380px;
+            }
+            .series-card {
+                min-width: 280px;
+            }
+        }
+
+        .contact-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .contact-link {
+            background: rgba(255, 0, 153, 0.2);
+            padding: 0.4rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            color: #ff0099;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            display: inline-block;
+            box-shadow: 0 0 10px rgba(255, 0, 153, 0.3);
+        }
+
+        .contact-link:hover {
+            background: rgba(255, 0, 153, 0.4);
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(255, 0, 153, 0.6);
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <h1>Trusha Anand</h1>
+        <h2>BTech CSE Student | Data Science & AI Enthusiast</h2>
+        <p class="tagline">"Transforming ideas into intelligent, AI-powered solutions."</p>
+        <p>Final-year CSE student at VIT Bhopal with experience in Python, AI/ML, resume analysis automation, gesture recognition systems, and scalable question-generation applications.</p>
+    </div>
+
+    <div class="row">
+        <h2 class="row-title">About Me</h2>
+        <div class="carousel">
+            <div class="card">
+                <h3>🎓 Education</h3>
+                <ul>
+                    <li>BTech CSE, VIT Bhopal<br>CGPA: 8.39 (2022–Present)</li>
+                    <li>XII – MAMS, Delhi<br>88.6%</li>
+                    <li>X – DPS Sonepat<br>92.2%</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>📧 Contact</h3>
+                <p style="margin-bottom: 1rem;">Get in touch with me:</p>
+                <div class="contact-links">
+                    <a href="mailto:trushaanand003@gmail.com" class="contact-link">📧 Email</a>
+                    <a href="tel:+919871086739" class="contact-link">📱 +91 98710 86739</a>
+                    <a href="https://linkedin.com/in/trusha-anand-b6b799251" target="_blank" class="contact-link">💼 LinkedIn</a>
+                    <a href="https://github.com/trusha-anand-2205" target="_blank" class="contact-link">💻 GitHub</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>🏆 Certifications</h3>
+                <ul>
+                    <li>NPTEL: Marketing in Data Analytics</li>
+                    <li>IBM: Databases & SQL for Data Science</li>
+                    <li>IBM: Data Analysis with Python</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <h2 class="row-title">Skills</h2>
+        <div class="carousel">
+            <div class="series-card">
+                <div class="series-header">
+                    <h3>Programming Languages</h3>
+                    <span class="series-badge">3 Skills</span>
+                </div>
+                <p class="series-description">Core programming languages mastered for development</p>
+                <div class="episodes">
+                    <div class="episode">Python - Primary language for AI/ML projects</div>
+                    <div class="episode">C++ - Object-oriented programming & algorithms</div>
+                    <div class="episode">SQL (MySQL) - Database management & queries</div>
+                </div>
+                <button class="expand-btn" onclick="toggleSeries(this)">View Skills</button>
+            </div>
+
+            <div class="series-card">
+                <div class="series-header">
+                    <h3>Frameworks & Libraries</h3>
+                    <span class="series-badge">6 Skills</span>
+                </div>
+                <p class="series-description">Advanced tools for AI, ML, and data processing</p>
+                <div class="episodes">
+                    <div class="episode">MediaPipe - Real-time gesture recognition</div>
+                    <div class="episode">TensorFlow/Keras - Deep learning model development</div>
+                    <div class="episode">NumPy - Numerical computing & arrays</div>
+                    <div class="episode">scikit-learn - Machine learning algorithms</div>
+                    <div class="episode">Matplotlib - Data visualization</div>
+                    <div class="episode">Tkinter - GUI application development</div>
+                </div>
+                <button class="expand-btn" onclick="toggleSeries(this)">View Skills</button>
+            </div>
+
+            <div class="series-card">
+                <div class="series-header">
+                    <h3>Tools</h3>
+                    <span class="series-badge">5 Skills</span>
+                </div>
+                <p class="series-description">Essential tools for data analysis and automation</p>
+                <div class="episodes">
+                    <div class="episode">Power BI - Business intelligence & dashboards</div>
+                    <div class="episode">SQLite - Lightweight database management</div>
+                    <div class="episode">Pandas - Data manipulation & analysis</div>
+                    <div class="episode">PyPDF2 - PDF processing automation</div>
+                    <div class="episode">HuggingFace Transformers - NLP models</div>
+                </div>
+                <button class="expand-btn" onclick="toggleSeries(this)">View Skills</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <h2 class="row-title">Projects</h2>
+        <div class="carousel">
+            <div class="series-card">
+                <div class="series-header">
+                    <h3>SkillSense</h3>
+                    <span class="series-badge">2025</span>
+                </div>
+                <p class="series-description">AI-powered resume analysis and evaluation system</p>
+                <div class="episodes">
+                    <div class="episode">Resume analysis using HuggingFace transformers + PyPDF2</div>
+                    <div class="episode">AI-based summarization for strengths/weaknesses</div>
+                    <div class="episode">Quantifiable achievement detection</div>
+                    <div class="episode">Job-title matching + leadership scoring</div>
+                    <div class="episode">CLI tool generating professional reports</div>
+                </div>
+                <button class="expand-btn" onclick="toggleSeries(this)">View Details</button>
+            </div>
+
+            <div class="series-card">
+                <div class="series-header">
+                    <h3>QuesMake</h3>
+                    <span class="series-badge">2025</span>
+                </div>
+                <p class="series-description">Automated question paper generation system</p>
+                <div class="episodes">
+                    <div class="episode">Python-based automated question-paper generator</div>
+                    <div class="episode">Processes 10,000+ question records from CSV</div>
+                    <div class="episode">SQL database integration using Pandas + SQLite</div>
+                    <div class="episode">Randomized question logic with accuracy scoring</div>
+                </div>
+                <button class="expand-btn" onclick="toggleSeries(this)">View Details</button>
+            </div>
+
+            <div class="series-card">
+                <div class="series-header">
+                    <h3>HandSpeak</h3>
+                    <span class="series-badge">2024</span>
+                </div>
+                <p class="series-description">Real-time sign language recognition system</p>
+                <div class="episodes">
+                    <div class="episode">Real-time ASL detection using MediaPipe + LSTM</div>
+                    <div class="episode">95% accuracy across 26 signs</div>
+                    <div class="episode">&lt;100ms inference time</div>
+                    <div class="episode">Webcam-integrated live gesture recognition</div>
+                </div>
+                <button class="expand-btn" onclick="toggleSeries(this)">View Details</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleSeries(btn) {
+            const card = btn.closest('.series-card');
+            const isExpanded = card.classList.contains('expanded');
+            
+            if (isExpanded) {
+                card.classList.remove('expanded');
+                btn.textContent = btn.textContent.replace('Close', 'View');
+            } else {
+                card.classList.add('expanded');
+                btn.textContent = btn.textContent.replace('View', 'Close');
+            }
+        }
+
+        // Smooth scroll with mouse wheel on carousels
+        document.querySelectorAll('.carousel').forEach(carousel => {
+            let isDown = false;
+            let startX;
+            let scrollLeft;
+
+            carousel.addEventListener('mousedown', (e) => {
+                isDown = true;
+                startX = e.pageX - carousel.offsetLeft;
+                scrollLeft = carousel.scrollLeft;
+                carousel.style.cursor = 'grabbing';
+            });
+
+            carousel.addEventListener('mouseleave', () => {
+                isDown = false;
+                carousel.style.cursor = 'grab';
+            });
+
+            carousel.addEventListener('mouseup', () => {
+                isDown = false;
+                carousel.style.cursor = 'grab';
+            });
+
+            carousel.addEventListener('mousemove', (e) => {
+                if (!isDown) return;
+                e.preventDefault();
+                const x = e.pageX - carousel.offsetLeft;
+                const walk = (x - startX) * 2;
+                carousel.scrollLeft = scrollLeft - walk;
+            });
+        });
+    </script>
+</body>
+</html>
